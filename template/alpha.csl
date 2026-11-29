@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" demote-non-dropping-particle="sort-only" default-locale="en-US">
+  <info>
+    <title>Thesis alpha (modelled after BibTeX alpha.bst)</title>
+    <id>thesis-alpha</id>
+    <updated>2026-11-28T00:00:00+00:00</updated>
+  </info>
+  <locale>
+    <terms>
+      <term name="and">and</term>
+      <term name="in">In</term>
+      <term name="month-01">January</term>
+      <term name="month-02">February</term>
+      <term name="month-03">March</term>
+      <term name="month-04">April</term>
+      <term name="month-05">May</term>
+      <term name="month-06">June</term>
+      <term name="month-07">July</term>
+      <term name="month-08">August</term>
+      <term name="month-09">September</term>
+      <term name="month-10">October</term>
+      <term name="month-11">November</term>
+      <term name="month-12">December</term>
+      <term name="page" form="short">
+        <single>page</single>
+        <multiple>pages</multiple>
+      </term>
+    </terms>
+  </locale>
+  <macro name="author">
+    <names variable="author">
+      <name and="text" delimiter=", " delimiter-precedes-last="contextual" initialize="false"/>
+      <substitute>
+        <names variable="editor"/>
+      </substitute>
+    </names>
+  </macro>
+  <macro name="date">
+    <date variable="issued">
+      <date-part name="month" form="long" suffix=" "/>
+      <date-part name="year"/>
+    </date>
+  </macro>
+  <macro name="year">
+    <date variable="issued">
+      <date-part name="year"/>
+    </date>
+  </macro>
+  <macro name="pages">
+    <group delimiter=" ">
+      <label variable="page" form="short"/>
+      <text variable="page"/>
+    </group>
+  </macro>
+  <macro name="place">
+    <text variable="publisher-place"/>
+  </macro>
+  <citation>
+    <sort>
+      <key variable="citation-label"/>
+    </sort>
+    <layout prefix="[" suffix="]" delimiter=", ">
+      <group delimiter=", ">
+        <text variable="citation-label"/>
+        <text variable="locator"/>
+      </group>
+    </layout>
+  </citation>
+  <bibliography second-field-align="flush" entry-spacing="1" hanging-indent="false">
+    <sort>
+      <key variable="citation-label"/>
+      <key macro="author"/>
+      <key macro="year"/>
+    </sort>
+    <layout suffix=".">
+      <text variable="citation-label" prefix="[" suffix="]"/>
+      <choose>
+        <if type="paper-conference">
+          <group delimiter=". ">
+            <text macro="author"/>
+            <text variable="title"/>
+            <group delimiter=", ">
+              <group delimiter=" ">
+                <text term="in"/>
+                <text variable="container-title" font-style="italic"/>
+              </group>
+              <text macro="pages"/>
+            </group>
+            <group delimiter=", ">
+              <text variable="publisher"/>
+              <text macro="date"/>
+            </group>
+          </group>
+        </if>
+        <else-if type="article-journal">
+          <group delimiter=". ">
+            <text macro="author"/>
+            <text variable="title"/>
+            <group delimiter=", ">
+              <text variable="container-title" font-style="italic"/>
+              <group>
+                <text variable="volume"/>
+                <text variable="issue" prefix="(" suffix=")"/>
+                <text variable="page" prefix=":"/>
+              </group>
+              <text macro="date"/>
+            </group>
+          </group>
+        </else-if>
+        <else-if type="book">
+          <group delimiter=". ">
+            <text macro="author"/>
+            <text variable="title" font-style="italic"/>
+            <group delimiter=", ">
+              <text variable="publisher"/>
+              <text macro="date"/>
+            </group>
+          </group>
+        </else-if>
+        <else-if type="report">
+          <group delimiter=". ">
+            <text macro="author"/>
+            <text variable="title"/>
+            <group delimiter=", ">
+              <group delimiter=" ">
+                <text value="Technical Report"/>
+                <text variable="number"/>
+              </group>
+              <text variable="authority"/>
+              <text macro="date"/>
+            </group>
+          </group>
+        </else-if>
+        <else-if type="thesis">
+          <group delimiter=". ">
+            <text macro="author"/>
+            <text variable="title" font-style="italic"/>
+            <group delimiter=", ">
+              <choose>
+                <if variable="genre">
+                  <text variable="genre"/>
+                </if>
+                <else>
+                  <text value="PhD thesis"/>
+                </else>
+              </choose>
+              <text variable="authority"/>
+              <text macro="place"/>
+              <text macro="date"/>
+            </group>
+          </group>
+        </else-if>
+        <else>
+          <group delimiter=". ">
+            <text macro="author"/>
+            <text variable="title"/>
+            <group delimiter=", ">
+              <text variable="medium"/>
+              <text macro="date"/>
+            </group>
+            <text variable="note"/>
+          </group>
+        </else>
+      </choose>
+    </layout>
+  </bibliography>
+</style>
