@@ -40,6 +40,8 @@
   huge: 24.88pt,
 )
 
+// Nimbus Mono PS is URW's Courier clone, matching `\fontfamily{pcr}` in the
+// LaTeX listings. It is bundled in `fonts/`; compile with `--font-path fonts`.
 #let fonts = (
   serif: "New Computer Modern",
   mono: ("Nimbus Mono PS", "DejaVu Sans Mono"),
